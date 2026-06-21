@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabrak-Feria Medieval</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --oro:#d4af37;
+            --oro-brillante: #f9e29b;
+            --bordo:#4a0404;
+            --negro-fondo: #0a0a0a;
+            --color-texto: #e0d9c5;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: var(--negro-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            font-family: 'Lora', serif;
+
+        }
+        .cabecera{
+            margin: 0;
+            padding-left: 20px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+            position:fixed;
+            display: flex;
+            z-index: 1000;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+
+
+        }
+        h1, h2, .nav-link{
+
+            font-family: 'Cinzel',serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--oro);
+        }
+        .logo{
+            width: 150px;
+        }
+        .btn-oro{
+            text-decoration: none;
+            font-size: larger;
+            font-weight: bold;
+            color: var(--negro-fondo);
+            background-color: var(--oro);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .btn-oro:hover{
+            color: var(--color-texto);
+            text-shadow: 0 0 8px var(--oro);
+        }
+
+        nav a{
+            text-decoration: none;
+            color: var(--color-texto);
+            padding-right: 30px;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-family: 'Cinzel', serif;
+            transition: color 0.3s;            
+        }
+        nav a:hover{
+            color: var(--oro-brillante);
+            text-shadow: 0 0 8px var(--oro);
+        }
+        .hero{
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(74,4,4,0.5)), url(img/nabrak-crown.jpeg) center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 2px solid var(--oro);
+        }
+        .hero h1{
+            font-size: 3.5rem;
+            margin: 0;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.8));
+        }
+        .hero p{
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 5px 0;
+            line-height: 1.2;
+            
+        }
+        .btn-hero{
+            margin-top: 25px;
+            background-color: transparent;
+            border: 2px solid var(--oro);
+            color: var(--oro);
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+        .btn-hero:hover{
+            background-color: var(--oro);
+            color: var(--negro-fondo);
+            box-shadow: 0 0 20 px var(--oro);
+        }
+        .seccion-historia, .seccion-programa{
+            padding: 40px 20px;
+            background-color: var(--bordo);
+            margin: auto;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        .texto-contenedor{
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: auto;
+            padding: auto;
+            max-width: 1200px;
+
+        }
+        .resaltado{
+            color: var(--oro);
+            font-size: 1.4rem;
+            font-family: 'Cinzel', serif;
+            font-style: italic;
+        }
+        .img-historia{
+            margin: auto;
+            padding: auto;
+            height: 400px;
+            width: 600px;
+        }
+        figcaption{
+            color: var(--negro-fondo);
+            width: 500px;
+            margin: auto;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+
+        }
+        hr{
+            background-color: var(--bordo);
+            margin: 0;
+            border-color: var(--oro);
+        }
+        .btn-volver{
+            background-color: var(--oro);
+            color: var(--negro-fondo);
+            font-weight: bold;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: auto;
+
+            
+        }
+        table{
+            margin: auto;
+            border-radius: 2%;
+            border-color: var(--negro-fondo);
+            border-style: double;
+            border-width: 2px;
+        }
+        thead{
+            background-color: #d4af37;
+            color: var(--negro-fondo);
+            text-align: center;
+            
+        }
+        .reglamento{
+            margin: auto;
+            padding: 40px 20px;
+            background-color: var(--bordo);
+            margin: auto;
+        }
+        .reglamento h2{
+            text-align: center;
+        }
+        .listado{
+            margin: auto;
+            padding: auto;
+
+            font-size: 1.3rem;
+               
+        }
+        footer{
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: smaller;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header class="cabecera">
+        <img src="img/logo-nabrak-removebg-preview.png" alt="" class="logo">
+        <nav class="nav-link">
+            <a href="#historia">Historia</a>
+            <a href="#programa">Programa</a>
+            <a href="#reglamento">Reglamento</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" id="inicio">
+            <h1>La coronación</h1>
+            <p>Complejo Urbano Girardi</p>
+            <p>Domingo 15 de junio de 2026</p>
+            <a href="#programa" class="btn-hero">Más Info</a>
+        </section>
+    
+        <article class="seccion-historia" id="historia">
+            <h2>Crónica del Origen de la Feria Medieval Nabrak</h2>
+            <div class="texto-contenedor">
+                <p>
+                En el año dos mil veintidós, cuando los vientos del otoño soplaban sobre las tierras de Catamarca, un grupo de camaradas, unidos por el amor a los viejos cantares y las sagas de reinos olvidados, se congregó bajo la sombra de los algarrobos. No eran señores ni juglares de corte, sino amigos de corazón sincero, devotos de las historias de caballeros, dragones y bosques encantados. De aquella reunión, entre pan y vino compartido, nació el sueño que hoy conocemos como <span class="resaltado"><strong>“Nabrak”</strong></span>, la Feria Medieval Fantástica que este año dos mil veintiséis celebra su <span class="resaltado"><strong>Quinta edición ininterrumpida</strong></span>.
+                </p>
+                <p>
+                El nombre <span class="resaltado"><strong>“Nabrak”</strong></span> no fue escogido al azar, sino forjado en la fragua de la imaginación. Dicese que en las lenguas antiguas significaba <span class="resaltado"><strong>"Refugio del viajero"</strong></span>, el poblado donde mercaderes, artesanos y bardos se daban cita cuando las lunas se alineaban. Así, los fundadores juraron que su feria sería un portal, un breve remanso en el tiempo donde el mundo moderno se desvaneciera y la Edad Media, teñida de fantasía, volviese a cobrar vida.
+                </p>
+                <p>
+                En los albores, sin oro ni mecenas que sostuvieran la empresa, los compañeros se reunieron en secreto para levantar con sus propias manos el primer mercado. Tejieron túnicas con lino tosco, tallaron cucharas en madera de quebracho y amasaron pan con harina y fuego de leña, tal como se hacía en los días de antaño. La doncella que sostiene la hogaza sobre la tabla y la jarra de vino, con su delantal de lino y su zurrón de cuero al cinto, es fiel imagen de aquel espíritu: el de quien trabaja con sus manos y honra la tierra que lo alimenta. No había lujos, mas sí honra en cada gesto, pues cada pieza era creada con devoción y cada alimento, ofrecido como se ofrecía en las aldeas de antaño.
+                </p>
+                <p>
+                La primera reunión fue humilde. Quince puestos se alzaron bajo los árboles y poco más de un centenar de almas cruzaron sus puertas. Mas la voz corrió como reguero de pólvora entre valles y montañas. Llegaron familias, doncellas y caballeros ataviados como en las crónicas de Tolkien y de los ciclos artúricos, atraídos por el murmullo de laudes y el olor a pan recién horneado. En Nabrak no hallarás baratijas forjadas en serie ni mercaderías sin alma. Cada estandarte, cada espada de madera, cada jarra de barro cuenta una historia, pues tras ella hay un artesano que puso su tiempo y su corazón.
+                </p>
+                <p>
+                Cinco años han pasado desde aquel primer juramento entre amigos, y hoy podemos decir que Nabrak ha sido coronado. No por cetro ni corona, sino por el cariño de un pueblo que eligió la fantasía como bandera y la hermandad como ley. Que así sea por muchos años más.</p>
+            </div>
+            <figure>
+                <img src="img/organizadores.jpeg" alt="foto-organizadores" class="img-historia">
+                <figcaption>Rafael y Enzo -  organizadores</figcaption>
+            </figure>
+            <a href="#inicio" class="btn-volver">Volver</a>
+        </article>
+        <hr>
+        <section class="seccion-programa" id="programa">
+            <h2>Actividades para este año</h2>
+            <p><em>Sentid el acero, escuchad el laud, la coronación de un nuevo monarca es una realidad. Recocijaos aldeanos y nobles por igual</em></p>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Horario</th>
+                        <th>Actividad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>16 hr</td>
+                        <td>Inauguración</td>
+                    </tr>
+                    <tr>
+                        <td>17 hr</td>
+                        <td>Evento principal: La Coronación</td>
+                    </tr>
+                    <tr>
+                        <td>18 hr</td>
+                        <td>Arquería</td>
+                    </tr>
+                    <tr>
+                        <td>18:30 hr</td>
+                        <td>Juegos y trivias</td>
+                    </tr>
+                    <tr>
+                        <td>19 hr</td>
+                        <td>Exhibición de lucha medieval</td>
+                    </tr>
+                    <tr>
+                        <td>19:30 hr</td>
+                        <td>Show escenario</td>
+                    </tr>
+                    <tr>
+                        <td>20 hr</td>
+                        <td>Concurso de disfraces</td>
+                    </tr>
+                    <tr>
+                        <td>21 hr</td>
+                        <td>Entrega de premios y reconocimientos</td>
+                    </tr>
+                    <tr>
+                        <td>21:30 hr</td>
+                        <td>Cierre con show musical</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+        </section>
+        <hr>
+        <section class="reglamento" id="reglamento">
+            <h2>Reglamento para los feriantes</h2>
+            <div class="listado">
+                <ol>
+                <li>Prohibida la venta de comida asiática</li>
+                <li>Habilitación para la venta de comidas o bebidas alcoholicas</li>
+                <li>El feriante debe traer sus propios implemetos:
+                    <ul>
+                        <li>Mesa</li>
+                        <li>Mantel</li>
+                        <li>Cartel</li>
+                        <li>Sillas</li>
+
+                    </ul>
+                </li>
+                <li>El stand debe estar adornado acorde a la temática</li>
+                <li>Costo del stand es de $10.000 general (diez mil pesos argentino)</li>
+                <li>Costo del stand es de $15.000 de comida (quince mil pesos argentino)</li>
+                <li>La ubicación de los stands es por orden de llegada</li>
+                <li>Los feriantes deben envíar los logos de los emprendimientos para ser compartidos por las redes</li>      
+            </ol>
+            </div>
+            <a href="#inicio" class="btn-volver">Volver</a>
+        </section>
+        
+        <hr>
+    </main>
+    <footer>
+        <p>© 2026 - TODOS LOS DERECHOS RESERVADOS - Desarrollado por: MARÍA FERNANDA SANDANDER </p>
+    </footer>
+</body>
+</html>
